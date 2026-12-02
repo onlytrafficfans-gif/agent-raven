@@ -31,7 +31,7 @@ Current release priority: **complete production infrastructure and approval-gate
 | CSV fallback | `/api/import/csv`, CSV template and row-level validation | parser/normalization/dedup tests |
 | Security / health / logging | Key-ID-aware AES-GCM encryption and audited transactional rotation, recursive secret redaction, correlation IDs, message-free framework/API/provider error events, `/api/health`, audit records | encryption/rotation integration tests, secret scan, observability unit tests, endpoint inspection |
 | Operator observability | Owner/Admin Settings evidence from integration usage, current-month provider outcomes, and append-oriented audit records | UTC-window unit tests + desktop/mobile four-role browser matrix |
-| Production release verification | `scripts/verify-deployment.ts`, canonical-origin and response-contract checks, `docs/RELEASE_CHECKLIST.md` | unit contract tests; production-build smoke verification; public deployment remains blocked |
+| Production release verification | `scripts/verify-deployment.ts`, canonical-origin and response-contract checks, core PostgreSQL schema readiness, `docs/RELEASE_CHECKLIST.md` | unit contract tests, migrated and unmigrated PostgreSQL checks, production-build smoke verification. Public deployment remains blocked. |
 | Documentation | `docs/API.md`, `docs/OPERATIONS.md`, `.env.example`, `README.md` | manual inspection |
 
 ## Honest acceptance boundary

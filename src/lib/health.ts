@@ -1,4 +1,17 @@
+import type { PrismaClient } from "@prisma/client";
+
 export const databaseLatencyWarningMs = 250;
+
+export async function verifyDatabaseReadiness(database: Pick<PrismaClient, "$queryRaw">): Promise<void> {
+  // Verify core tables and read access in one round trip without reading records.
+  await database.$queryRaw`
+    SELECT "id" FROM "User"
+    UNION ALL SELECT "id" FROM "Session"
+    UNION ALL SELECT "id" FROM "Membership"
+    UNION ALL SELECT "id" FROM "ProspectCompany"
+    LIMIT 0
+  `;
+}
 
 export type DatabaseHealth = {
   status: "operational" | "degraded" | "unavailable";
