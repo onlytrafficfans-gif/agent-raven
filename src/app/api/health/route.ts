@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { classifyDatabaseHealth } from "@/lib/health";
+import { classifyDatabaseHealth, verifyDatabaseReadiness } from "@/lib/health";
 import { correlatedJson } from "@/lib/http";
 import { correlationId, logEvent } from "@/lib/logger";
 
@@ -10,7 +10,7 @@ export async function GET(request: Request) {
   const startedAt = performance.now();
   let available = true;
   try {
-    await db.$queryRaw`SELECT 1`;
+    await verifyDatabaseReadiness(db);
   } catch {
     available = false;
   }
